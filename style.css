@@ -1,0 +1,306 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Светлое небо */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to top, #87cefa, #b0e0ff, #e6f7ff);
+}
+
+/* Текст */
+.text-block {
+    position: absolute;
+    right: 8%;
+    top: 35%;
+    width: 350px;
+    color: #333;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Кнопки */
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.yes-btn {
+    background: #ff6b81;
+    color: white;
+}
+
+.no-btn {
+    background: white;
+    color: #333;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(to top, #1b5e20, #4caf50);
+    overflow: hidden;
+    z-index: 3;
+}
+
+/* Тёмные участки */
+.ground::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 80%, #145a1f 0%, transparent 40%),
+        radial-gradient(circle at 60% 60%, #1b5e20 0%, transparent 40%),
+        radial-gradient(circle at 80% 90%, #0d3d14 0%, transparent 35%);
+    opacity: 0.7;
+}
+.ground::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 15% 90%, #0d3d14 0%, transparent 40%),
+        radial-gradient(circle at 40% 85%, #145a1f 0%, transparent 45%),
+        radial-gradient(circle at 70% 88%, #0f4419 0%, transparent 40%),
+        radial-gradient(circle at 90% 92%, #0a2e10 0%, transparent 35%);
+    opacity: 0.6;
+}
+
+
+.grass {
+    position: absolute;
+    bottom: 100%;
+    width: 100%;
+    height: 40px;
+    overflow: hidden;
+}
+.dirt-hole {
+    position: absolute;
+    width: 120px;
+    height: 60px;
+    background: radial-gradient(ellipse at center, #0d3d14 0%, #1b5e20 60%, transparent 70%);
+    border-radius: 50%;
+    bottom: 20px;
+    opacity: 0.7;
+}
+
+.blade {
+    position: absolute;
+    bottom: 0;
+    width: 2px;
+    height: 25px;
+    background: #2e7d32;
+    transform-origin: bottom;
+    animation: sway 3s infinite ease-in-out alternate;
+}
+
+@keyframes sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+/* Ракета */
+.rocket {
+    position: absolute;
+    bottom: -10px; /* стоит прямо на земле */
+    left: 30%;
+    transform: translateX(-50%);
+    width: 220px;
+    z-index: 2;
+}
+
+/* Облака */
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+/* разные облака */
+.cloud1 {
+    width: 120px;
+    height: 60px;
+    top: 80px;
+    left: 15%;
+}
+
+.cloud1::before,
+.cloud1::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud1::before {
+    width: 70px;
+    height: 70px;
+    top: -30px;
+    left: 20px;
+}
+
+.cloud1::after {
+    width: 60px;
+    height: 60px;
+    top: -20px;
+    right: 20px;
+}
+
+.cloud2 {
+    width: 150px;
+    height: 70px;
+    top: 150px;
+    right: 20%;
+}
+
+.cloud2::before,
+.cloud2::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud2::before {
+    width: 80px;
+    height: 80px;
+    top: -35px;
+    left: 30px;
+}
+
+.cloud2::after {
+    width: 70px;
+    height: 70px;
+    top: -25px;
+    right: 25px;
+}
+
+/* Плавное появление */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+.delay {
+    animation-delay: 1s;
+}
+
+.delay2 {
+    animation-delay: 2s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+/* Цветы */
+.flowers {
+    position: absolute;
+    bottom: 20px; /* на земле */
+    width: 100%;
+    height: 100px;
+    pointer-events: none;
+}
+
+.flower {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+}
+
+.stem {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: green;
+    bottom: -18px;
+    left: 7px;
+}
+
+.center {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: yellow;
+    border-radius: 50%;
+    top: 5px;
+    left: 5px;
+}
+
+.petal {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    top: 5px;
+    left: 5px;
+}
+
+.grass-blade {
+    position: absolute;
+    bottom: 180px;
+    width: 3px;
+    background: linear-gradient(to top, #1b5e20, #4caf50);
+    transform-origin: bottom;
+    border-radius: 2px;
+    animation: sway 2s infinite ease-in-out alternate;
+}
+
+@keyframes sway {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+}
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20px;   /* 👈 теперь 20px */
+    background: #2e7d32;
+    z-index: 3;
+}
+
+.grass-blade {
+    position: absolute;
+    bottom: 20px; /* теперь земля 20px */
+    width: 3px;
+    background: linear-gradient(to top, #1b5e20, #4caf50);
+    transform-origin: bottom;
+    border-radius: 2px;
+    animation: sway 2s infinite ease-in-out alternate;
+    z-index: 4;
+}
+
+@keyframes sway {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+}

@@ -1,0 +1,281 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+}
+
+/* Космос */
+.space {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Солнце */
+.sun {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, #ffcc00, #ff6600);
+    border-radius: 50%;
+    top: 100px;
+    right: 150px;
+    box-shadow: 0 0 150px orange;
+}
+.moon {
+    position: absolute;
+    width: 1400px;
+    height: 1400px;
+    bottom: -950px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 30% 30%, #f2f2f2, #cfcfcf 40%, #a8a8a8 70%, #8f8f8f 100%);
+
+    box-shadow:
+        inset -60px -80px 150px rgba(0,0,0,0.45),
+        0 0 100px rgba(255,255,255,0.08);
+    z-index: 5;
+
+}
+.moon::before,
+.moon::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,90,90,0.7), rgba(120,120,120,0.4));
+    box-shadow: inset -10px -15px 30px rgba(0,0,0,0.4);
+}
+
+.moon::before {
+    width: 260px;
+    height: 260px;
+    top: 320px;
+    left: 450px;
+}
+
+.moon::after {
+    width: 200px;
+    height: 200px;
+    top: 650px;
+    right: 380px;
+}
+
+.earth {
+    position: absolute;
+    width: 280px;      /* больше */
+    height: 280px;     /* больше */
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 40% 40%, #4facfe, #1e3c72);
+
+    box-shadow:
+        inset -30px -40px 60px rgba(0,0,0,0.4),
+        0 0 60px rgba(0,150,255,0.6);
+
+    top: 195px;        /* ниже */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.after-text.show {
+    opacity: 1;
+}
+
+
+.earth::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 110px;
+    background: #3cb371;
+    border-radius: 50%;
+    top: 40px;
+    left: 30px;
+    transform: rotate(15deg);
+    opacity: 0.9;
+}
+
+.earth::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 80px;
+    background: #2e8b57;
+    border-radius: 50%;
+    bottom: 35px;
+    right: 25px;
+    opacity: 0.9;
+}
+
+
+
+.rocket3 {
+    position: absolute;
+    width: 240px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -350px;
+    z-index: 10;
+}
+
+.choice-block {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+     z-index: 6;
+}
+
+.choice-block.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.choice-text {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Контейнер кнопок */
+.choice-buttons {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* Общий стиль */
+.white-btn {
+    padding: 14px 35px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+/* Кнопка Да */
+.yes-final {
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    color: black;
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+.yes-final:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,255,255,0.9);
+}
+
+/* Кнопка Нет */
+.no-final {
+    background: linear-gradient(135deg, #bbbbbb, #888888);
+    color: white;
+    box-shadow: 0 0 15px rgba(200,200,200,0.4);
+}
+
+.no-final:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(200,200,200,0.7);
+}
+.video3 {
+    position: fixed;
+
+    width: 60vw !important;
+    height: 60vh !important;
+
+    max-width: 900px;
+    max-height: 600px;
+
+    object-fit: cover;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.7);
+
+    opacity: 0;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+
+    display: none;
+    z-index: 200;
+}
+
+
+.video3.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+.after-text {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+
+    opacity: 0;
+    transition: opacity 2s ease;
+
+    color: black;   /* было white */
+    z-index: 300;
+}
+
+.final-message {
+    font-size: 30px;
+
+    margin-bottom: 30px;
+    color: black;
+}
+
+.countdown {
+    font-size: 42px;
+    font-weight: bold;
+    color: black;
+}
+
+.choice-block.hide {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+.after-text.show {
+    opacity: 1;
+}
+.no-message {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 60%;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: black;
+    font-family: Impact, Haettenschweiler, 'Arial Black', sans-serif;
+
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 50;
+}
+
+.no-message.show {
+    opacity: 1;
+}
+
